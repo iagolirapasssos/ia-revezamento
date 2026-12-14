@@ -2,22 +2,22 @@
 
 Chat que usa as cotas gratuitas de várias IAs (Gemini, Groq, Cerebras, OpenRouter, Z.ai, SambaNova, Mistral, Cohere, Hugging Face, Pollinations, NVIDIA, Cloudflare e Ollama local). Quando a cota de uma acaba, a próxima da fila recebe a conversa inteira, os arquivos e as imagens do projeto e continua de onde parou.
 
-## Como publicar no GitHub Pages
+## Publicação (produção)
 
-1. Crie um repositório público no GitHub (ex.: `ia-revezamento`).
-2. Envie o `index.html` (e este README) para a branch `main`.
-3. Em **Settings › Pages**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)` e salve.
-4. Em 1 ou 2 minutos o app fica em `https://SEU_USUARIO.github.io/ia-revezamento/`.
+O deploy é automático pelo GitHub Actions (`.github/workflows/deploy.yml`): a cada push na `main` o workflow confere a sintaxe, minifica o JS e o CSS com nomes versionados (`scripts/build.sh`) e publica a pasta `dist/` no GitHub Pages.
 
-Pelo terminal:
+Configuração única: **Settings › Pages › Build and deployment › Source: GitHub Actions**.
 
-```bash
-mkdir ia-revezamento && cd ia-revezamento
-# copie o index.html para esta pasta
-git init -b main && git add . && git commit -m "IA Revezamento"
-git remote add origin https://github.com/SEU_USUARIO/ia-revezamento.git
-git push -u origin main
-```
+Endereço: https://iagolirapasssos.github.io/ia-revezamento/
+
+Para testar a versão de produção localmente: `bash scripts/build.sh && npx serve dist`.
+
+## Segurança
+
+- Política de segurança de conteúdo (CSP): só roda o script do próprio site, nada de scripts de terceiros, sem iframes, sem formulários externos.
+- Nenhuma dependência externa nem CDN: o código é todo deste repositório.
+- Respostas das IAs são exibidas com HTML escapado (sem execução de código vindo do modelo); links só `https`, abertos com `noopener noreferrer`.
+- A chave do Gemini vai no cabeçalho, não na URL.
 
 ## Como funciona o revezamento
 
